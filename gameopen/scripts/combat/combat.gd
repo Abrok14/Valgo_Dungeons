@@ -18,4 +18,7 @@ func _ready():
 	EnemyEntity = ENTITY.instantiate()
 	add_child(EnemyEntity)
 	EnemyEntity.LoadEntity(SKELETON)
-	EnemyEntity.position = Vector2(900,300)
+	EnemyEntity.position = Vector2(900,300) 
+
+	PlayerEntity.CurrentTargets.append(EnemyEntity)
+	EnemyEntity.CurrentTargets.append(PlayerEntity)

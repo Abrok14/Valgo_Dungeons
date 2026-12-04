@@ -5,9 +5,9 @@ var Picture: Texture2D  # unused for the player, needed because entity.gd reads 
 
 var MaxHP:float = 100
 var CurentHP:float
-var Str:int = 10
-var Dex:int = 4
-var Int:int = 3
+var Str:int = 2
+var Dex:int = 2
+var Int:int = 1
 
 var Skills:Array[Resource]
 
