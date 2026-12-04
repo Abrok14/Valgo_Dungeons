@@ -4,17 +4,22 @@ var Skills:Array = []
 var Cooldowns:Array = []
 
 func Attack(skill	):
-	var Targets = get_parent().CurrentTargets
-	var Damage = CalculateDamage(skill)
-	for target in Targets:
-		if target == null or not is_instance_valid(target):
-			continue
-		target.RecieveDamage(Damage, skill.SkillType)
-	RefreshCooldowns()
+	var index = Skills.find(skill)
+	if Cooldowns[index] == 0:
+		
+		var Targets = get_parent().CurrentTargets
+		var Damage = CalculateDamage(skill)
+		for target in Targets:
+			if target == null or not is_instance_valid(target):
+				continue
+			target.RecieveDamage(Damage, skill.SkillType)
+		RefreshCooldowns()
+		Cooldowns[index] = Skills[index].SkillCooldown
 
 func CalculateDamage(skill):
-	var Damage = get_parent().get(skill.SkillType) 
+	var Damage:float = get_parent().get(skill.SkillType) 
 	Damage = (Damage/100)*skill.SkillPower
+	return Damage
 
 func LoadSkills(skills):
 	for skill in skills:
@@ -22,5 +27,5 @@ func LoadSkills(skills):
 		Cooldowns.append(skill.SkillCooldown)
 
 func RefreshCooldowns():
-	for cooldown in Cooldowns:
-		cooldown = max(cooldown-1,0)
+	for i in len(Cooldowns):
+		Cooldowns[i] = max(Cooldowns[i]-1,0)
