@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_1v4a5")
 SkillName = "Attack"
+Description = "A basic weapon attack (100%). Scales with STR."
 SkillPower = 100.0

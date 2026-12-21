@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" uid="uid://c1iu5g74y3mq3" path="res://gameopen/scripts/combat/skillResource.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+SkillName = "Heavy Attack"
+SkillPower = 150.0
+SkillType = "Str"
+SkillCooldown = 2
+Hits = 1
+AllTargets = false
+CritBonus = 0.0
+Description = "150% damage, 2-turn cooldown. Scales with STR."
